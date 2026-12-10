@@ -40,7 +40,7 @@ public class CartEntity {
 
     /** Identifier of the user owning the cart. */
     @Column(nullable = false, unique = true)
-    private String userId;
+    private UUID userId;
 
     /**
      * Items belonging to this cart.

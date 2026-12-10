@@ -49,7 +49,7 @@ public class CartItemEntity {
 
     /** Identifier of the shop offering the product. */
     @Column(nullable = false)
-    private String shopId;
+    private UUID shopId;
 
     /** Number of units of this product in the cart. */
     @Column(nullable = false)
@@ -62,10 +62,10 @@ public class CartItemEntity {
 
     /** Identifier of the specific product item or variant. */
     @Column(nullable = false)
-    private String itemId;
+    private UUID itemId;
 
     @Column(nullable = false)
-    private String productId;
+    private UUID productId;
 
     @Column(nullable = false)
     private String productName;
@@ -84,7 +84,7 @@ public class CartItemEntity {
     private Integer daysOfDelivery;
 
     @Column(nullable = false)
-    private Integer available;
+    private Integer availableQuantity;
 
     /**
      * Cart to which this item belongs.
