@@ -1,5 +1,6 @@
 package com.portshop.order_service.controller;
 
+import com.portshop.order_service.model.Cart;
 import com.portshop.order_service.dto.AddressRequestDTO;
 import com.portshop.order_service.dto.OrderShippingInfoRequestDTO;
 import com.portshop.order_service.dto.orderDTO.ItemReservationDTO;
@@ -12,7 +13,6 @@ import com.portshop.order_service.orderEnum.Carrier;
 import com.portshop.order_service.orderEnum.OrderStatus;
 import com.portshop.order_service.orderEnum.PaymentMethod;
 import com.portshop.order_service.orderEnum.PaymentStatus;
-import com.portshop.order_service.repository.ItemChangeRecordRepository;
 import com.portshop.order_service.service.*;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;

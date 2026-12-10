@@ -1,5 +1,7 @@
 package com.portshop.order_service.service;
 
+import com.portshop.order_service.model.Cart;
+import com.portshop.order_service.model.CartItem;
 import com.portshop.order_service.dto.AddressRequestDTO;
 import com.portshop.order_service.dto.CartSumResponseDTO;
 import com.portshop.order_service.dto.orderDTO.OrderDTO;
@@ -45,10 +47,10 @@ public class OrderService {
     }
 
     public Order createOrderFromCart(Cart cart,
-                                    PaymentMethod paymentMethod,
-                                    Carrier carrier,
-                                    Address shippingAddress,
-                                    Address billingAddress
+                                     PaymentMethod paymentMethod,
+                                     Carrier carrier,
+                                     Address shippingAddress,
+                                     Address billingAddress
     ) {
 
         // get cart items and cart summary

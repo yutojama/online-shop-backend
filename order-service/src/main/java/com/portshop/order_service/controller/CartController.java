@@ -3,7 +3,6 @@ package com.portshop.order_service.controller;
 import com.portshop.order_service.dto.*;
 import com.portshop.order_service.model.Cart;
 import com.portshop.order_service.model.CartItem;
-import com.portshop.order_service.orderEnum.Size;
 import com.portshop.order_service.service.CartService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -45,6 +44,9 @@ public class CartController {
             return ResponseEntity.badRequest().body("Cart is empty");
         }
 
+        // create Cart Summarization
+        CartSumResponseDTO cartSumDTO = cartService.getCartSum(cart);
+
         // create response dto
         GetCartResponseDTO getCartResponseDTO = new GetCartResponseDTO();
         List<CartItem> cartItems = cart.getCartItems();
@@ -66,7 +68,6 @@ public class CartController {
                     .build();
             getCartResponseDTO.getCartItemResponseDTOList().add(getCartItemResponseDTO);
         });
-        CartSumResponseDTO cartSumDTO = cartService.getCartSum(cart);
         getCartResponseDTO.setCartSumResponseDTO(cartSumDTO);
 
         return ResponseEntity.ok().body(getCartResponseDTO);

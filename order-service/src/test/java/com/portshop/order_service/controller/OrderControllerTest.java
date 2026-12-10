@@ -1,6 +1,8 @@
 package com.portshop.order_service.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.portshop.order_service.model.Cart;
+import com.portshop.order_service.model.CartItem;
 import com.portshop.order_service.dto.AddressRequestDTO;
 import com.portshop.order_service.dto.OrderShippingInfoRequestDTO;
 import com.portshop.order_service.dto.orderDTO.ItemReservationDTO;
