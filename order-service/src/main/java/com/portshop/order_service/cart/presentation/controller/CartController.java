@@ -4,6 +4,10 @@ import com.portshop.order_service.cart.application.port.in.CreateCartUseCase;
 import com.portshop.order_service.cart.domain.model.Cart;
 import com.portshop.order_service.cart.presentation.dto.response.CartResponseDTO;
 import com.portshop.order_service.cart.presentation.mapper.CartPresentationMapper;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,17 +24,30 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/test/carts")
 @RequiredArgsConstructor
+@Tag(name = "Cart", description = "Shopping cart management APIs")
 public class CartController {
 
     private final CreateCartUseCase createCartUseCase;
     private final CartPresentationMapper mapper;
 
-    /**
-     * Creates a new shopping cart for the currently authenticated user.
-     *
-     * @return a {@link ResponseEntity} containing the created cart
-     *         and HTTP status {@code 201 Created}
-     */
+    @Operation(
+            summary = "Create a cart",
+            description = "Creates a shopping cart for the currently authenticated user."
+    )
+    @ApiResponses({
+            @ApiResponse(
+                    responseCode = "201",
+                    description = "Cart created successfully"
+            ),
+            @ApiResponse(
+                    responseCode = "409",
+                    description = "The user already has a cart"
+            ),
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "User is not authenticated"
+            )
+    })
     @PostMapping("create-cart")
     public ResponseEntity<CartResponseDTO> createCart() {
 

@@ -10,6 +10,14 @@ import org.springframework.stereotype.Service;
 
 import java.util.UUID;
 
+/**
+ * Application service responsible for creating shopping carts.
+ *
+ * <p>Implements the {@link CreateCartUseCase} inbound port and coordinates
+ * cart creation using the cart repository and current user port.</p>
+ *
+ * <p>Ensures that each user can have only one cart.</p>
+ */
 @Service
 @RequiredArgsConstructor
 public class CreateCartService implements CreateCartUseCase {
@@ -17,6 +25,15 @@ public class CreateCartService implements CreateCartUseCase {
     private final CartRepository cartRepository;
     private final CurrentUserPort currentUserPort;
 
+    /**
+     * Creates a shopping cart for the currently authenticated user.
+     *
+     * <p>Checks whether the user already owns a cart before creating
+     * and saving a new one.</p>
+     *
+     * @return the newly created cart
+     * @throws CartAlreadyExistsException if the user already has a cart
+     */
     @Override
     public Cart createCart() {
 

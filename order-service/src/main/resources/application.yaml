@@ -40,6 +40,8 @@ spring:
           ShipmentDTO:com.portshop.order_service.dto.orderDTO.ShipmentDTO
         spring.json.trusted.packages: "com.portshop.order_service.dto.orderDTO"
 
+springdoc:
+  packages-to-scan: com.portshop.order_service.cart
 
 server:
   port: 4003
