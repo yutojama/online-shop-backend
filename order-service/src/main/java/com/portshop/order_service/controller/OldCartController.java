@@ -16,11 +16,11 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/carts")
-public class CartController {
+public class OldCartController {
 
     private final CartService cartService;
 
-    public CartController(CartService cartService) {
+    public OldCartController(CartService cartService) {
         this.cartService = cartService;
     }
 

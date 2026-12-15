@@ -28,7 +28,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(
-        controllers = CartController.class,
+        controllers = OldCartController.class,
         excludeAutoConfiguration = {
                 OAuth2ResourceServerWebSecurityAutoConfiguration.class
         }
@@ -37,7 +37,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         CartService.class,
 })
 //@AutoConfigureMockMvc(addFilters = false)
-public class CartControllerTest {
+public class OldCartControllerTest {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 

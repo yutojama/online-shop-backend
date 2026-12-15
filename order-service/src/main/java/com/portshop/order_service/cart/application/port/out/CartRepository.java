@@ -1,16 +1,18 @@
 package com.portshop.order_service.cart.application.port.out;
 
-import com.portshop.order_service.cart.infrastructure.persistence.entity.CartEntity;
+import com.portshop.order_service.cart.domain.model.Cart;
 
 import java.util.Optional;
 import java.util.UUID;
 
 public interface CartRepository {
 
-    Optional<CartEntity> findById(UUID id);
+    Optional<Cart> findById(UUID cartId);
 
-    Optional<CartEntity> findByUserId(String userId);
+    Optional<Cart> findByUserId(UUID userId);
 
-    Optional<CartEntity> save(CartEntity cart);
+    Cart save(Cart cart);
+
+    void deleteById(UUID cartId);
 
 }

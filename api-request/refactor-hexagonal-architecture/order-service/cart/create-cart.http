@@ -1,0 +1,5 @@
+### Test creating cart
+POST http://localhost:4003/test/carts/create-cart
+Authorization: Bearer {{access_token}}
+
+###
