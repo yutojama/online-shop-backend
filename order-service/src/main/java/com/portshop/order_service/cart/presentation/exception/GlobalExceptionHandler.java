@@ -1,8 +1,7 @@
 package com.portshop.order_service.cart.presentation.exception;
 
-import com.portshop.order_service.cart.domain.exception.CartAlreadyExistsException;
-import com.portshop.order_service.cart.domain.exception.CartItemOwnershipException;
-import com.portshop.order_service.cart.domain.exception.CartNotFoundException;
+import com.portshop.order_service.cart.domain.exception.*;
+import com.portshop.order_service.exception.OrderNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,25 +20,6 @@ import java.time.LocalDateTime;
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
-
-    /**
-     * Handles exceptions thrown when a requested cart cannot be found.
-     *
-     * @param e       the exception containing information about the missing cart
-     * @param request the HTTP request that triggered the exception
-     * @return a {@link ResponseEntity} containing a 404 Not Found response
-     */
-    @ExceptionHandler(CartNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleCartNotFound(
-            CartNotFoundException e,
-            HttpServletRequest request
-    ) {
-        return buildResponse(
-                HttpStatus.NOT_FOUND,
-                e.getMessage(),
-                request.getRequestURI()
-        );
-    }
 
     /**
      * Handles exceptions thrown when a cart already exists for a user.
@@ -81,6 +61,70 @@ public class GlobalExceptionHandler {
     }
 
     /**
+     * Handles exceptions thrown when a requested cart cannot be found.
+     *
+     * @param e       the exception containing information about the missing cart
+     * @param request the HTTP request that triggered the exception
+     * @return a {@link ResponseEntity} containing a 404 Not Found response
+     */
+    @ExceptionHandler(CartNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleCartNotFound(
+            CartNotFoundException e,
+            HttpServletRequest request
+    ) {
+        return buildResponse(
+                HttpStatus.NOT_FOUND,
+                e.getMessage(),
+                request.getRequestURI()
+        );
+    }
+
+    @ExceptionHandler(InsufficientStockException.class)
+    public ResponseEntity<ErrorResponse> handleInsufficientStock(
+            InsufficientStockException e,
+            HttpServletRequest request
+    ) {
+        return buildResponse(
+                HttpStatus.BAD_REQUEST,
+                e.getMessage(),
+                request.getRequestURI()
+        );
+    }
+
+    @ExceptionHandler(InvalidCartItemQuantityException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidCartItemQuantity(
+            InvalidCartItemQuantityException e,
+            HttpServletRequest request
+    ) {
+        return buildResponse(
+                HttpStatus.BAD_REQUEST,
+                e.getMessage(),
+                request.getRequestURI()
+        );
+    }
+
+
+    /**
+     * Handles {@link IllegalArgumentException} and returns a
+     * {@code 400 Bad Request} response.
+     *
+     * @param e       the exception that was thrown
+     * @param request the HTTP request that caused the exception
+     * @return a response containing error details and the request URI
+     */
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponse> handleIllegalArgumentException(
+            IllegalArgumentException e,
+            HttpServletRequest request
+    ) {
+        return buildResponse(
+                HttpStatus.BAD_REQUEST,
+                "Illegal argument, check if input is null",
+                request.getRequestURI()
+        );
+    }
+
+    /**
      * Handles unexpected exceptions that are not covered by other handlers.
      *
      * <p>Returns a generic error message to avoid exposing internal
@@ -101,6 +145,7 @@ public class GlobalExceptionHandler {
                 request.getRequestURI()
         );
     }
+
 
     /**
      * Builds a standardized error response using the provided HTTP status,

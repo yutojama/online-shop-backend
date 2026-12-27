@@ -1,6 +1,7 @@
 package com.portshop.order_service.cart.domain.model;
 
 import com.portshop.order_service.cart.domain.enums.Size;
+import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
@@ -17,8 +18,8 @@ import java.util.UUID;
  * availability, and delivery information.</p>
  */
 @Getter
-@Setter
-@Builder
+@Setter(AccessLevel.PACKAGE)
+@Builder(toBuilder = true)
 public class CartItem {
 
     /** Unique identifier of the cart item. */

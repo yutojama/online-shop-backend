@@ -1,0 +1,7 @@
+#KEYCLOAK_SERVER_URL: http://localhost:8081
+#KEYCLOAK_REALM: portshop-realm
+
+spring:
+  cloud:
+    vault:
+      enabled: false

@@ -7,6 +7,7 @@ import com.portshop.order_service.cart.domain.exception.CartAlreadyExistsExcepti
 import com.portshop.order_service.cart.domain.model.Cart;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
@@ -35,6 +36,7 @@ public class CreateCartService implements CreateCartUseCase {
      * @throws CartAlreadyExistsException if the user already has a cart
      */
     @Override
+    @Transactional
     public Cart createCart() {
 
         UUID userId = currentUserPort.getCurrentUserId();

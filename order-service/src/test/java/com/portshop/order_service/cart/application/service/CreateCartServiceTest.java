@@ -15,12 +15,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * Unit tests for {@link CreateCartService}.
- *
- * <p>Uses Mockito to mock the service dependencies and verify
- * cart creation behavior.</p>
- */
 @ExtendWith(MockitoExtension.class)
 public class CreateCartServiceTest {
 
@@ -33,13 +27,34 @@ public class CreateCartServiceTest {
     @InjectMocks
     private CreateCartService createCartService;
 
-    /**
-     * Verifies that a second cart cannot be created for a user
-     * who already has an existing cart.
-     *
-     * <p>Expects a {@link CartAlreadyExistsException} to be thrown
-     * and verifies that no new cart is saved.</p>
-     */
+    @Test
+    void shouldCreateCartForUser() {
+
+        // Arrange
+        UUID userId = UUID.randomUUID();
+
+        Cart cart = Cart.builder()
+                .id(UUID.randomUUID())
+                .userId(userId)
+                .build();
+
+        when(cartRepository.findByUserId(userId))
+                .thenReturn(Optional.empty());
+
+        when(currentUserPort.getCurrentUserId())
+                .thenReturn(userId);
+
+        when(cartRepository.save(any(Cart.class))).thenAnswer(i -> i.getArgument(0));
+
+        // Assert
+        assertDoesNotThrow(() -> createCartService.createCart());
+
+        verify(cartRepository, times(1)).findByUserId(userId);
+        verify(currentUserPort, times(1)).getCurrentUserId();
+        verify(cartRepository, times(1)).save(any(Cart.class));
+
+    }
+
     @Test
     void shouldNotCreateSecondCartForUser() {
 
